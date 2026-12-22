@@ -12,7 +12,13 @@ serve(async (req) => {
 
   try {
     const { prompt, context } = await req.json();
-    const apiKey = Deno.env.get("LOVABLE_API_KEY") || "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";
+    const apiKey = Deno.env.get("LOVABLE_API_KEY");
+    if (!apiKey) {
+      return new Response(JSON.stringify({ error: "IA não configurada: defina o segredo LOVABLE_API_KEY." }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 503,
+      });
+    }
 
     if (apiKey.startsWith("gsk_")) {
       const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {

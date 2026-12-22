@@ -7,8 +7,8 @@ Este arquivo serve como base para garantir que o projeto funcione 100% no VS Cod
 Copie o conteúdo abaixo para um arquivo chamado `.env` na raiz do projeto (fora das pastas src/backend):
 
 ```env
-# IA - Chave fixa da Aprimore Education
-LOVABLE_API_KEY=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
+# IA - Use a sua própria chave e nunca a envie para o GitHub
+LOVABLE_API_KEY=sua_chave_aqui
 
 # Supabase - Dados do projeto yfthrzswxjbrbaroacqk
 VITE_SUPABASE_URL=https://yfthrzswxjbrbaroacqk.supabase.co
@@ -28,4 +28,4 @@ Para rodar o frontend:
 1. `bun install` ou `npm install`
 2. `bun dev` ou `npm run dev`
 
-As IAs estão configuradas com fallbacks internos, então mesmo sem o arquivo .env o chat deve funcionar.
+O chat com IA só funciona com uma chave configurada. Sem ela, o restante do projeto continua funcionando.

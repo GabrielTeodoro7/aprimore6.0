@@ -1,13 +1,13 @@
 # Configuração de Ambiente Fixa - Aprimore Education
 
-Este arquivo contém as credenciais fixas para que o projeto funcione em qualquer lugar (GitHub, VS Code, local) sem depender de configurações manuais.
+Este arquivo mostra quais variáveis o projeto usa no VS Code e no ambiente local. Use a sua própria chave de IA e nunca envie chaves para o GitHub.
 
 ## Variáveis de Ambiente (.env)
 Copie as linhas abaixo para um arquivo `.env` na raiz do projeto:
 
 ```env
 # IA (Groq/Lovable)
-LOVABLE_API_KEY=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
+LOVABLE_API_KEY=sua_chave_aqui
 
 # Banco de Dados (Supabase)
 VITE_SUPABASE_URL=https://yfthrzswxjbrbaroacqk.supabase.co
@@ -15,7 +15,7 @@ VITE_SUPABASE_PUBLISHABLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzd
 ```
 
 ## Resumo das Correções Aplicadas:
-1. **Fallback Interno de IA**: Se a chave `LOVABLE_API_KEY` não for encontrada no ambiente, o sistema usa automaticamente a chave da Groq fornecida.
+1. **Chave de IA fora do código**: A função `pedagogical-ai` lê a chave somente do segredo `LOVABLE_API_KEY`. Sem ela, responde que a IA não está configurada.
 2. **Fallback Interno de Banco**: Se o Supabase não estiver conectado, o cliente usa o URL e a chave anônima default do projeto para não travar a aplicação.
 3. **Erros de Chat Amigáveis**: Substituímos erros técnicos por mensagens pedagógicas ("🤔 Desculpe, estou aprendendo...").
 4. **Backend Java**: Totalmente documentado e pronto para execução local com Maven.
